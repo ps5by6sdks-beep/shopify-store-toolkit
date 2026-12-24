@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dropshipping Profit Calculator</title>
+<style>
+body {
+  font-family: Arial, sans-serif;
+  background: #f4f5f7;
+  padding: 30px;
+  color: #222;
+}
+.container {
+  max-width: 450px;
+  margin: auto;
+  background: white;
+  padding: 25px;
+  border-radius: 15px;
+}
+input {
+  width: 100%;
+  padding: 12px;
+  margin: 8px 0 18px;
+  box-sizing: border-box;
+}
+button {
+  width: 100%;
+  padding: 13px;
+  background: #222;
+  color: white;
+  border: none;
+  border-radius: 8px;
+}
+#result {
+  margin-top: 20px;
+  font-weight: bold;
+}
+</style>
+</head>
+<body>
+<div class="container">
+<h2>Dropshipping Profit Calculator</h2>
+
+<label>Selling Price ($)</label>
+<input type="number" id="price" value="30">
+
+<label>Product Cost ($)</label>
+<input type="number" id="cost" value="10">
+
+<label>Shipping Cost ($)</label>
+<input type="number" id="shipping" value="5">
+
+<label>Advertising Cost ($)</label>
+<input type="number" id="ads" value="3">
+
+<label>Payment Fees ($)</label>
+<input type="number" id="fees" value="1">
+
+<button onclick="calculate()">Calculate Profit</button>
+
+<div id="result"></div>
+</div>
+
+<script>
+function calculate() {
+  const price = Number(document.getElementById("price").value);
+  const cost = Number(document.getElementById("cost").value);
+  const shipping = Number(document.getElementById("shipping").value);
+  const ads = Number(document.getElementById("ads").value);
+  const fees = Number(document.getElementById("fees").value);
+
+  const profit = price - cost - shipping - ads - fees;
+
+  document.getElementById("result").innerText =
+    "Net Profit: $" + profit.toFixed(2);
+}
+</script>
+</body>
+</html>
